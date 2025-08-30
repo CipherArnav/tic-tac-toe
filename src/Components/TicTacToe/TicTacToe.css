@@ -1,0 +1,121 @@
+:root{
+  --cell: 120px;   /* shrink here if you want it smaller */
+  --gap: 12px;
+}
+
+.container{
+  text-align: center;
+  padding: 16px;
+}
+
+.title{
+  margin-top: 32px;
+  color: white;
+  font-size: 44px; /* smaller title */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.title span{
+  color: #26ffcb;
+  padding-left: 8px;
+}
+
+.reset{
+  width: 200px;
+  height: 64px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  border-radius: 50px;
+  background: #1f3540;
+  font-size: 22px;
+  color: #26ffcb;
+  margin-top: 22px;
+  margin-bottom: 36px;
+}
+
+.board{
+  /* smaller board */
+  height: auto;           /* let it size naturally */
+  width: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  margin: 0 auto;
+}
+
+/* add gaps between rows */
+.row1, .row2, .row3{
+  display: flex;
+  gap: var(--gap);
+}
+
+.boxes{
+  display: flex;
+  align-items: center;     /* center the icon */
+  justify-content: center; /* center the icon */
+  height: var(--cell);
+  width: var(--cell);
+  background: #1f3540;
+  border: 4px solid #0f1b21;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.boxes:hover{
+  transform: translateY(-1px);
+}
+
+/* icons scale with cell size */
+.boxes img{
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  margin: 0;               /* remove hard margins */
+}
+
+/* smaller title icon */
+.title img{
+  height: 48px;         /* make both X and O same height */
+  width: 48px;          /* force same width */
+  object-fit: contain;  /* keep proportions */
+  vertical-align: middle;
+  margin-left: 12px;    /* little gap after text */
+}
+
+/* extra shrink on small screens */
+@media (max-width: 480px){
+  :root{
+    --cell: 96px;
+    --gap: 10px;
+  }
+  .title{ font-size: 32px; }
+  .reset{
+    width: 170px;
+    height: 56px;
+    font-size: 20px;
+  }
+}
+
+.container{
+  text-align: center;
+  padding: 16px;
+
+  /* center the whole game vertically + horizontally */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;   /* full viewport height */
+}
+
+.board{
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  margin: 0 auto;      /* horizontal centering */
+}
